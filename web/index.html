@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CircuitFolio</title>
+  <link rel="stylesheet" href="/web/style.css">
+  <script type="module" src="/web/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div><div class="brand">CircuitFolio</div><h1 id="title">信号图校对</h1></div>
+    <div class="actions">
+      <span id="revision"></span>
+      <button id="reload" type="button">重开</button>
+      <button id="save" type="button" class="primary">保存工作稿</button>
+    </div>
+    <a href="/web/lesson/index.html">课堂观察练习</a>
+  </header>
+  <main>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div class="layout">
+      <section class="drawing" aria-label="图纸编辑">
+        <div class="sheet-head">
+          <label>当前图页 <select id="pages"></select></label>
+          <form id="page-form"><input name="title" aria-label="新页标题" maxlength="100" required><button>添加图页</button></form>
+        </div>
+        <p id="selection" class="hint" aria-live="polite">选择两端以连线。</p>
+        <div class="scroll-board"><svg id="board" viewBox="0 0 820 460" aria-label="信号图纸"></svg></div>
+        <div class="editor-panels">
+          <section>
+            <h2>放置图元</h2>
+            <form id="node-form">
+              <label>图元类型 <select name="kind">
+                <option value="source">信号标记</option><option value="observer">观察点</option><option value="marker">双侧标记</option>
+                <option value="junction">接点</option><option value="port">跨页端口</option>
+                <option value="tag">信号标签</option><option value="bus">总线</option>
+              </select></label>
+              <label>名称 <input name="label" maxlength="100" required></label>
+              <label id="width-field" hidden>位数 <input name="width" type="number" value="3" min="1" max="16"></label>
+              <button>放在图页</button>
+            </form>
+          </section>
+          <section><h2>图元检查</h2><div id="inspector" class="small"></div></section>
+        </div>
+        <details><summary>本页导线 <span id="wire-count"></span></summary><ul id="wires"></ul></details>
+        <details open>
+          <summary>总线别名</summary>
+          <form id="alias-form">
+            <label>总线 A <select name="left" required></select></label>
+            <label>总线 B <select name="right" required></select></label>
+            <button>连接同序位</button>
+          </form>
+          <ul id="aliases"></ul>
+        </details>
+      </section>
+      <aside>
+        <section>
+          <h2>校对问题 <span id="issue-count"></span></h2><ul id="issues"></ul>
+        </section>
+        <section>
+          <h2>信号连接</h2>
+          <label>选择信号 <select id="signals"></select></label>
+          <ul id="members"></ul>
+        </section>
+        <section>
+          <h2>连接表</h2>
+          <a id="download" class="button" href="/api/connections" download>下载已保存版</a>
+          <label class="file">回读连接表 <input type="file" id="table-file" accept=".json,application/json"></label>
+          <div id="readback" role="status" aria-live="polite"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

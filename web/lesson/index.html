@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CircuitFolio · 课堂观察练习</title>
+  <link rel="stylesheet" href="/web/lesson/desk.css">
+  <script type="module" src="/web/lesson/desk.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell">
+      <a href="/">CircuitFolio</a>
+      <strong>课堂观察练习</strong>
+      <a href="/" class="end">回图稿编辑</a>
+    </div>
+  </header>
+  <main class="shell">
+    <p id="status" role="status"></p>
+    <section class="card" aria-labelledby="draft-head">
+      <div class="heading">
+        <h1 id="draft-head">选择观察练习</h1>
+        <button id="refresh-draft" type="button">重读已保存图稿</button>
+      </div>
+      <p id="draft-name"></p>
+      <p>从原连接检查读取关系，课堂用的抽象信号只用于讲解。图稿连接可以继续在编辑页修改。</p>
+    </section>
+    <nav id="tabs" aria-label="课堂工位">
+      <button data-view="plan" type="button">编辑练习</button>
+      <button data-view="preview" type="button">试走与观察</button>
+      <button data-view="timeline" type="button">按步对照</button>
+      <button data-view="archive" type="button">练习档案</button>
+    </nav>
+    <section id="plan" class="card pane" data-pane aria-labelledby="plan-head">
+      <h2 id="plan-head">讲解步骤</h2>
+      <form id="plan-form">
+        <label>练习名称 <input name="title" required maxlength="58"></label>
+        <label>练习说明 <textarea name="aim" maxlength="380" rows="2"></textarea></label>
+        <div class="two-columns">
+          <fieldset>
+            <legend>讲解来源</legend>
+            <div id="sources" class="endpoints"></div>
+          </fieldset>
+          <fieldset>
+            <legend>课堂观察点</legend>
+            <div id="watchers" class="endpoints"></div>
+          </fieldset>
+        </div>
+        <div class="heading">
+          <h3>按步骤填写取值和预计结果</h3>
+          <button id="add-step" type="button">增加步骤</button>
+        </div>
+        <div id="step-list"></div>
+        <div class="bar">
+          <button class="primary" type="submit" id="try-plan">试走这份练习</button>
+          <button type="button" id="keep-plan">保存到练习档案</button>
+        </div>
+      </form>
+    </section>
+    <section id="preview" class="card pane" data-pane hidden aria-labelledby="preview-head">
+      <div class="heading">
+        <h2 id="preview-head">试走与观察</h2>
+        <p id="preview-name"></p>
+      </div>
+      <div id="preview-content" hidden>
+        <div id="counts" class="stats"></div>
+        <div class="heading">
+          <div class="bar">
+            <button type="button" id="previous-step">上一步</button>
+            <button type="button" id="next-step">下一步</button>
+            <label>步骤 <select id="preview-step"></select></label>
+          </div>
+          <label>图页 <select id="preview-page"></select></label>
+        </div>
+        <p id="preview-note"></p>
+        <div class="two-columns proof-body">
+          <figure aria-labelledby="drawing-caption">
+            <figcaption id="drawing-caption">已选图页</figcaption>
+            <svg id="teaching-board" viewBox="0 0 820 460" role="img"></svg>
+          </figure>
+          <div id="result-image-guide" class="context"></div>
+        </div>
+        <div class="heading">
+          <h3>观察结果</h3>
+          <label>筛选
+            <select id="filter-reading">
+              <option value="all">全部观察</option>
+              <option value="difference">仅与预期不同</option>
+              <option value="match">仅符合预期</option>
+              <option value="observe">仅观察</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="current-page-only">只看图中当前页的观察</label>
+        <p id="reading-total" class="text-low" role="status"></p>
+        <div id="readings"></div>
+        <a id="focused-export" hidden>下载这一步当前筛选的观察结果</a>
+        <details>
+          <summary>各观察点最早出现的差异</summary>
+          <div id="differences"></div>
+        </details>
+      </div>
+      <p id="no-preview">先在编辑练习中试走，或打开一份已保存的练习。</p>
+    </section>
+    <section id="timeline" data-pane hidden class="card pane" aria-labelledby="timeline-head">
+      <h2 id="timeline-head">同一观察点随讲解步骤的表现</h2>
+      <div class="bar">
+        <label>课堂图页 <select id="step-grid-page"></select></label>
+        <label class="check"><input type="checkbox" id="step-grid-differences">只看曾与预计不同的端点</label>
+      </div>
+      <p id="step-grid-tip">先试走一次练习或打开档案。</p>
+      <div id="step-grid-output"></div>
+    </section>
+    <section id="archive" data-pane hidden class="card pane" aria-labelledby="archive-head">
+      <div class="heading">
+        <h2 id="archive-head">练习档案</h2>
+        <button id="refresh-records" type="button">刷新练习清单</button>
+      </div>
+      <form id="filter-cards" class="bar">
+        <label>找练习 <input name="phrase" type="search"></label>
+        <label class="check"><input type="checkbox" name="onlyCurrent">当前底稿的练习</label>
+      </form>
+      <div id="saved-classes"></div>
+      <article id="handoff" hidden>
+        <h3 id="handoff-title"></h3>
+        <div id="handoff-info"></div>
+        <div class="bar downloads">
+          <a id="teacher-sheet">下载教师核对单</a>
+          <a id="student-sheet">下载学生观察纸</a>
+          <a id="lesson-grid">下载观察结果明细</a>
+          <a id="lesson-link">重开这份练习</a>
+        </div>
+        <p>学生观察单保留步骤和图页位置，可填写独立观察记录。</p>
+        <button type="button" id="reuse-plan">用该练习新建一份草案</button>
+        <button type="button" id="recheck">按当前图稿试走</button>
+        <section id="receipt" hidden aria-labelledby="recheck-title">
+          <div class="heading">
+            <h3 id="recheck-title"></h3>
+            <a id="recheck-csv">下载新版比较结果</a>
+          </div>
+          <div id="recheck-counts" class="stats"></div>
+          <div id="recheck-omissions"></div>
+          <div class="bar">
+            <label>观察步骤 <select id="recheck-step"></select></label>
+            <label>结果筛选 <select id="recheck-filter">
+              <option value="changed">只看变化</option>
+              <option value="all">全部</option>
+              <option value="value">观察到的值改变</option>
+              <option value="unavailable">不能复查</option>
+            </select></label>
+          </div>
+          <div id="recheck-list"></div>
+          <div id="recheck-explanation"></div>
+        </section>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
+

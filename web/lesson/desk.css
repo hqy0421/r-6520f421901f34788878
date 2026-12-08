@@ -1,0 +1,361 @@
+:root {
+  background: #eef1ee;
+  color: #26322f;
+  font: 16px/1.5 system-ui, sans-serif;
+  --line: #b8c8c2;
+  --paper: #fff;
+  --green: #275549;
+  --quiet: #566e65;
+  --red: #8f3934;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+}
+h1,h2,h3,p,figure {
+  margin: 0 0 .7rem;
+}
+h1 {
+  font-size: 1.48rem;
+}
+h2 {
+  font-size: 1.27rem;
+}
+h3 {
+  font-size: 1.04rem;
+}
+a {
+  color: var(--green);
+}
+.shell {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: clamp(.8rem,3vw,2.5rem);
+}
+.top {
+  background: #253d35;
+  color: #eef7f2;
+}
+.top .shell {
+  min-height: 3.6rem;
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+}
+.top a {
+  color: #e4f3ee;
+  font-weight: 680;
+  text-underline-offset: .15rem;
+}
+.top .end {
+  margin-left: auto;
+}
+#status {
+  min-height: 1.45rem;
+  margin: .6rem 0;
+}
+.error {
+  color: var(--red);
+  font-weight: 680;
+}
+.card {
+  padding: clamp(.7rem,2vw,1.2rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  margin-bottom: .95rem;
+}
+.heading,
+.bar {
+  display: flex;
+  gap: .4rem .7rem;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-bottom: .54rem;
+}
+.heading {
+  justify-content: space-between;
+  align-items: baseline;
+}
+.heading > :is(h1,h2,h3,p) {
+  margin-bottom: 0;
+}
+#tabs {
+  display: flex;
+  gap: .35rem;
+  flex-wrap: wrap;
+}
+#tabs button {
+  border-radius: .4rem .4rem 0 0;
+  border-bottom: 0;
+}
+.pane {
+  border-radius: 0 .4rem .4rem .4rem;
+}
+button,input,select,textarea {
+  font: inherit;
+  min-height: 2.32rem;
+  background: #fff;
+  border: 1px solid #91aaa0;
+  border-radius: .33rem;
+  color: inherit;
+  padding: .25rem .65rem;
+}
+button {
+  cursor: pointer;
+  font-weight: 650;
+}
+button:hover:not(:disabled) {
+  background-color: #e3f3eb;
+}
+button:disabled {
+  cursor: default;
+  color: #608071;
+}
+button.primary,
+[aria-current="page"],
+button[aria-pressed=true] {
+  background: var(--green);
+  color: white;
+}
+button:is(.primary,[aria-current="page"],[aria-pressed=true]):hover:not(:disabled) {
+  background: #174334;
+}
+:focus-visible {
+  outline: .15rem solid #9a6221;
+  outline-offset: .15rem;
+}
+label {
+  display: block;
+  font-weight: 650;
+  color: var(--quiet);
+}
+label :is(input,select,textarea) {
+  display: block;
+  margin-top: .18rem;
+}
+label.check input {
+  display: inline-block;
+  min-height: 0;
+  margin: 0 .3rem 0 0;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+}
+#plan-form > label {
+  margin-bottom: .45rem;
+}
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .75rem;
+}
+fieldset {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  margin: .6rem 0;
+  padding: .6rem;
+}
+legend {
+  font-weight: 680;
+}
+.endpoints {
+  max-height: 12.5rem;
+  overflow: auto;
+}
+.endpoints label {
+  font-weight: 530;
+  padding: .18rem .2rem;
+}
+.text-low,
+.context {
+  color: var(--quiet);
+}
+.step-card {
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  padding: .68rem;
+  margin: .6rem 0;
+}
+.step-form {
+  margin-bottom: .43rem;
+}
+.step-listing {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .6rem;
+}
+.step-listing label {
+  margin-bottom: .3rem;
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+.step-listing h4 {
+  margin: .2rem 0 .42rem;
+}
+.table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: .33rem;
+  margin: .45rem 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+td,th {
+  border-bottom: 1px solid #d9e6df;
+  padding: .4rem .55rem;
+  vertical-align: top;
+}
+thead th {
+  background: #ecf4ef;
+  white-space: nowrap;
+}
+tbody tr:last-child :is(td,th) {
+  border-bottom: 0;
+}
+td button,
+tbody th button {
+  min-height: 1.8rem;
+  padding: .13rem .4rem;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(9.5rem,1fr));
+  gap: .6rem;
+  margin: .65rem 0;
+}
+.stats article {
+  border: 1px solid var(--line);
+  border-radius: .34rem;
+  padding: .58rem;
+}
+.stats article > * {
+  display: block;
+}
+.stats span {
+  color: var(--quiet);
+}
+.stats strong {
+  font-size: 1.23rem;
+}
+figure {
+  padding: .45rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+figcaption {
+  color: var(--quiet);
+  font-weight: 660;
+}
+#teaching-board {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #f3f7f1;
+  border: 1px solid #d4e0d8;
+}
+#teaching-board .shape {
+  fill: #e8f0e9;
+  stroke: #769083;
+}
+#teaching-board .symbol.selected .shape {
+  fill: #e1f5df;
+  stroke: #376854;
+}
+#teaching-board .wire {
+  stroke: #667f71;
+  stroke-width: 2.4;
+}
+#teaching-board .socket {
+  fill: #617a6b;
+}
+#teaching-board .socket.active {
+  fill: #cb722c;
+  stroke: #90411c;
+  stroke-width: 1.3;
+}
+#teaching-board .socket.pending {
+  fill: #3d5db6;
+  stroke: #283e89;
+  stroke-width: 1.7;
+}
+#teaching-board [role=button] {
+  cursor: pointer;
+}
+[data-result=difference] {
+  color: var(--red);
+  font-weight: 670;
+}
+[data-result=match] {
+  color: #2a624a;
+  font-weight: 650;
+}
+.context {
+  padding: .65rem;
+  background: #edf5ef;
+  border-radius: .4rem;
+}
+.context ul {
+  padding-inline-start: 1.4rem;
+}
+#preview-note,
+.note-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#handoff {
+  margin-top: .85rem;
+  padding: .6rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+.downloads a {
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  padding: .45rem .6rem;
+  font-weight: 680;
+}
+@media(max-width: 47rem) {
+  .two-columns {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media(max-width: 35rem) {
+  .step-listing {
+    grid-template-columns: minmax(0,1fr);
+  }
+  label select {
+    max-width: 100%;
+  }
+}
+
+
+.matrix-entry {
+  display: flex;
+  flex-direction: column;
+  min-width: 6.7rem;
+  gap: .25rem;
+}
+.matrix-entry span {
+  font-size: .88rem;
+}
+#receipt {
+  margin-top: .65rem;
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+}
+#recheck-explanation {
+  margin-top: .4rem;
+  padding-inline: .35rem;
+}

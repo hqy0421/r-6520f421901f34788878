@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "id": "paper-signals",
+  "title": "纸上信号 · 两页练习",
+  "pages": [
+    {
+      "id": "send",
+      "title": "01 · 信号起点",
+      "nodes": [
+        {
+          "id": "S1",
+          "kind": "symbol",
+          "label": "讲台标记",
+          "x": 130,
+          "y": 100,
+          "family": "source",
+          "variant": "paired"
+        },
+        {
+          "id": "J1",
+          "kind": "junction",
+          "label": "分支点",
+          "x": 310,
+          "y": 89
+        },
+        {
+          "id": "P1",
+          "kind": "port",
+          "label": "PULSE",
+          "x": 628,
+          "y": 90
+        },
+        {
+          "id": "T1",
+          "kind": "tag",
+          "label": "CLOCK",
+          "x": 310,
+          "y": 170
+        },
+        {
+          "id": "B1",
+          "kind": "bus",
+          "label": "页内位盒",
+          "x": 380,
+          "y": 286,
+          "width": 3
+        },
+        {
+          "id": "P2",
+          "kind": "port",
+          "label": "SPARE",
+          "x": 637,
+          "y": 220
+        },
+        {
+          "id": "M1",
+          "kind": "symbol",
+          "label": "独立竖线",
+          "x": 510,
+          "y": 70,
+          "family": "marker",
+          "variant": "plain"
+        },
+        {
+          "id": "J2",
+          "kind": "junction",
+          "label": "独立接点",
+          "x": 527,
+          "y": 175
+        },
+        {
+          "id": "B3",
+          "kind": "bus",
+          "label": "试用位盒",
+          "x": 660,
+          "y": 345,
+          "width": 2
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "a": {
+            "node": "S1",
+            "pin": "out"
+          },
+          "b": {
+            "node": "J1",
+            "pin": "tap"
+          }
+        },
+        {
+          "id": "w2",
+          "a": {
+            "node": "J1",
+            "pin": "tap"
+          },
+          "b": {
+            "node": "P1",
+            "pin": "tap"
+          }
+        },
+        {
+          "id": "w3",
+          "a": {
+            "node": "T1",
+            "pin": "tap"
+          },
+          "b": {
+            "node": "J1",
+            "pin": "tap"
+          }
+        },
+        {
+          "id": "w4",
+          "a": {
+            "node": "J1",
+            "pin": "tap"
+          },
+          "b": {
+            "node": "B1",
+            "pin": "1"
+          }
+        },
+        {
+          "id": "w5",
+          "a": {
+            "node": "M1",
+            "pin": "b"
+          },
+          "b": {
+            "node": "J2",
+            "pin": "tap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "receive",
+      "title": "02 · 观察与别名",
+      "nodes": [
+        {
+          "id": "P1",
+          "kind": "port",
+          "label": "PULSE",
+          "x": 120,
+          "y": 90
+        },
+        {
+          "id": "O1",
+          "kind": "symbol",
+          "label": "观察窗",
+          "x": 370,
+          "y": 101,
+          "family": "observer",
+          "variant": "paired"
+        },
+        {
+          "id": "B1",
+          "kind": "bus",
+          "label": "副页位盒",
+          "x": 350,
+          "y": 264,
+          "width": 3
+        },
+        {
+          "id": "O2",
+          "kind": "symbol",
+          "label": "位 1 读点",
+          "x": 660,
+          "y": 264,
+          "family": "observer",
+          "variant": "plain"
+        },
+        {
+          "id": "T2",
+          "kind": "tag",
+          "label": "BUS CHECK",
+          "x": 140,
+          "y": 335
+        },
+        {
+          "id": "M2",
+          "kind": "symbol",
+          "label": "孤立标记",
+          "x": 625,
+          "y": 150,
+          "family": "marker",
+          "variant": "compact"
+        }
+      ],
+      "wires": [
+        {
+          "id": "w1",
+          "a": {
+            "node": "P1",
+            "pin": "tap"
+          },
+          "b": {
+            "node": "O1",
+            "pin": "in"
+          }
+        },
+        {
+          "id": "w2",
+          "a": {
+            "node": "B1",
+            "pin": "1"
+          },
+          "b": {
+            "node": "O2",
+            "pin": "in"
+          }
+        },
+        {
+          "id": "w3",
+          "a": {
+            "node": "T2",
+            "pin": "tap"
+          },
+          "b": {
+            "node": "B1",
+            "pin": "2"
+          }
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "id": "A1",
+      "left": {
+        "page": "send",
+        "node": "B1"
+      },
+      "right": {
+        "page": "receive",
+        "node": "B1"
+      }
+    },
+    {
+      "id": "A2",
+      "left": {
+        "page": "send",
+        "node": "B3"
+      },
+      "right": {
+        "page": "receive",
+        "node": "B1"
+      }
+    }
+  ]
+}

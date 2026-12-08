@@ -1,0 +1,8 @@
+{
+  "name": "circuitfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server/http.js", "test": "node --test" }
+}
