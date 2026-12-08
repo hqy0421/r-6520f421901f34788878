@@ -274,6 +274,7 @@ function render() {
   renderInspector();
   renderWires();
   renderAliases();
+  renderExcerptPages();
 }
 
 async function review() {
@@ -421,6 +422,82 @@ $('table-file').addEventListener('change', async event => {
     target.textContent = '回读失败 · ' + error.message;
   }
 });
+function renderExcerptPages() {
+  const panel = $('excerpt-pages');
+  const previous = new Set([...panel.querySelectorAll('input:checked')].map(box => box.value));
+  panel.replaceChildren(...draft.pages.map(page => {
+    const label = html('label');
+    label.className = 'inline';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = page.id;
+    box.checked = previous.size ? previous.has(page.id) : draft.pages.length === 2; // 首次默认全选两页
+    label.append(box, ' ' + page.title);
+    return label;
+  }));
+}
+
+async function downloadExcerpt() {
+  const pages = [...$('excerpt-pages').querySelectorAll('input:checked')].map(box => box.value);
+  const target = $('excerpt-readback');
+  try {
+    const response = await api('/api/excerpt', 'POST', { pages });
+    const blob = new Blob([JSON.stringify(response, null, 2)], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'circuitfolio-excerpt-r' + response.document.revision + '.json';
+    link.click();
+    URL.revokeObjectURL(link.href);
+    target.replaceChildren(html('p',
+      '已导出 ' + response.signals.length + ' 个信号组，覆盖 ' + response.pages.length + ' 页。'));
+  } catch (error) {
+    target.replaceChildren(html('p', '导出失败 · ' + error.message));
+  }
+}
+
+const CHANGE_LABELS = {
+  'visible-detour': '可见绕路增加',
+  'external-bridge-break': '外部桥断开',
+  'external-bridge-added': '外部桥新增',
+  'member-changed': '可见端点组成变化',
+};
+
+async function readbackExcerpt(file) {
+  const target = $('excerpt-readback');
+  target.textContent = '正在回读…';
+  try {
+    const table = JSON.parse(await file.text());
+    const result = await api('/api/excerpt/readback', 'POST', table);
+    const summary = html('p', '节选表 R' + result.importedRevision + ' 对已保存 R'
+      + result.currentRevision + (result.matches ? ' · 连接相符' : ' · 有差异'));
+    const rows = [];
+    for (const [key, count] of Object.entries(result.changes)) {
+      const label = CHANGE_LABELS[Object.keys(CHANGE_LABELS)
+        .find(kind => kind.replace(/-([a-z])/g, (_, c) => c.toUpperCase()) === key)];
+      if (count > 0) rows.push(item((label ?? key) + ' × ' + count));
+    }
+    for (const change of result.changed) {
+      for (const reason of change.reasons) {
+        rows.push(item((CHANGE_LABELS[reason.kind] ?? reason.kind) + ' · ' + reason.detail));
+      }
+    }
+    target.replaceChildren(summary);
+    if (rows.length) {
+      const list = html('ul');
+      list.append(...rows);
+      target.append(list);
+    }
+  } catch (error) {
+    target.replaceChildren(html('p', '回读失败 · ' + error.message));
+  }
+}
+
 $('save').disabled = true;
 $('reload').disabled = true;
+$('excerpt-download').addEventListener('click', downloadExcerpt);
+$('excerpt-file').addEventListener('change', event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (file) void readbackExcerpt(file);
+});
 void open();

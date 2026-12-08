@@ -69,6 +69,14 @@
           <label class="file">回读连接表 <input type="file" id="table-file" accept=".json,application/json"></label>
           <div id="readback" role="status" aria-live="polite"></div>
         </section>
+        <section>
+          <h2>节选连接表</h2>
+          <p class="hint">只勾选发给学生的图页（至少两页）。导出的表保留真实引脚分组，并标明哪些在节选内可接通、哪些借道外部连接。</p>
+          <div id="excerpt-pages"></div>
+          <button id="excerpt-download" type="button">导出所选页连接表</button>
+          <label class="file">回读节选表 <input type="file" id="excerpt-file" accept=".json,application/json"></label>
+          <div id="excerpt-readback" role="status" aria-live="polite"></div>
+        </section>
       </aside>
     </div>
   </main>

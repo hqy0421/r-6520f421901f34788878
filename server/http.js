@@ -7,6 +7,8 @@ import { createLessonStore } from './lesson-store.js';
 import { isLessonDesk, lessonRoute } from './lesson-routes.js';
 import { report } from '../review/report.js';
 import { compareTables, makeTable } from '../exchange/table.js';
+import { makeExcerpt } from '../topology/excerpt.js';
+import { compareExcerpt } from '../exchange/excerpt-table.js';
 
 const seed = JSON.parse(readFileSync(new URL('../fixtures/paper-signals.json', import.meta.url), 'utf8'));
 const staticFiles = new Map([
@@ -79,6 +81,17 @@ export function app(filename = resolve(process.env.CIRCUITFOLIO_DATA || '.circui
         const table = await body(request);
         const { draft, revision } = store.load();
         json(response, 200, compareTables(table, makeTable(draft, revision)));
+      } else if (method === 'POST' && path === '/api/excerpt') {
+        const excerptRequest = await body(request);
+        const { draft, revision } = store.load();
+        const table = makeExcerpt(draft, excerptRequest?.pages, revision);
+        json(response, 200, table, {
+          'content-disposition': 'attachment; filename="circuitfolio-excerpt-r' + revision + '.json"',
+        });
+      } else if (method === 'POST' && path === '/api/excerpt/readback') {
+        const table = await body(request);
+        const { draft, revision } = store.load();
+        json(response, 200, compareExcerpt(table, draft, revision));
       } else {
         json(response, 404, { error: '入口不存在' });
       }

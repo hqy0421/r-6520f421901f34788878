@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "excerpt-three-page",
+  "title": "三页课堂稿 · 含未发出页",
+  "pages": [
+    {
+      "id": "alpha",
+      "title": "甲页 · 信号起点",
+      "nodes": [
+        { "id": "A1", "kind": "symbol", "label": "讲台信号", "x": 120, "y": 120, "family": "source", "variant": "plain" },
+        { "id": "J1", "kind": "junction", "label": "分支接点", "x": 300, "y": 120 },
+        { "id": "P1", "kind": "port", "label": "LINK", "x": 620, "y": 120 },
+        { "id": "T1", "kind": "tag", "label": "CLOCK", "x": 300, "y": 200 },
+        { "id": "P2", "kind": "port", "label": "SOLO", "x": 620, "y": 240 },
+        { "id": "T2", "kind": "tag", "label": "RELAY-TAG", "x": 120, "y": 320 },
+        { "id": "PH", "kind": "port", "label": "ALPHA-RELAY", "x": 300, "y": 320 },
+        { "id": "PA", "kind": "port", "label": "ALPHA-AUX", "x": 480, "y": 320 }
+      ],
+      "wires": [
+        { "id": "w1", "a": { "node": "A1", "pin": "out" }, "b": { "node": "J1", "pin": "tap" } },
+        { "id": "w2", "a": { "node": "J1", "pin": "tap" }, "b": { "node": "T1", "pin": "tap" } },
+        { "id": "w3", "a": { "node": "J1", "pin": "tap" }, "b": { "node": "P1", "pin": "tap" } },
+        { "id": "w4", "a": { "node": "T2", "pin": "tap" }, "b": { "node": "PH", "pin": "tap" } }
+      ]
+    },
+    {
+      "id": "beta",
+      "title": "乙页 · 观察点",
+      "nodes": [
+        { "id": "P1", "kind": "port", "label": "LINK", "x": 120, "y": 120 },
+        { "id": "O1", "kind": "symbol", "label": "观察窗", "x": 360, "y": 120, "family": "observer", "variant": "plain" },
+        { "id": "PH", "kind": "port", "label": "BETA-RELAY", "x": 120, "y": 260 },
+        { "id": "O2", "kind": "symbol", "label": "中继观察", "x": 360, "y": 260, "family": "observer", "variant": "plain" }
+      ],
+      "wires": [
+        { "id": "w1", "a": { "node": "P1", "pin": "tap" }, "b": { "node": "O1", "pin": "in" } },
+        { "id": "w2", "a": { "node": "PH", "pin": "tap" }, "b": { "node": "O2", "pin": "in" } }
+      ]
+    },
+    {
+      "id": "gamma",
+      "title": "丙页 · 教师内部中继（不发）",
+      "nodes": [
+        { "id": "GH1", "kind": "port", "label": "ALPHA-RELAY", "x": 160, "y": 120 },
+        { "id": "GH2", "kind": "port", "label": "BETA-RELAY", "x": 520, "y": 120 },
+        { "id": "GH3", "kind": "port", "label": "ALPHA-AUX", "x": 340, "y": 240 }
+      ],
+      "wires": [
+        { "id": "w1", "a": { "node": "GH1", "pin": "tap" }, "b": { "node": "GH2", "pin": "tap" } },
+        { "id": "w2", "a": { "node": "GH1", "pin": "tap" }, "b": { "node": "GH3", "pin": "tap" } }
+      ]
+    }
+  ],
+  "aliases": []
+}
